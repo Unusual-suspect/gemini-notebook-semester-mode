@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Semester Mode · Gemini Notebook concept prototype</title>
+  <meta name="description" content="Concept prototype for Product Decode 2026 (PMTech Club, IIM Calcutta): Semester Mode turns Gemini Notebook into a whole-semester study companion for Indian college students." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="stage">
+    <aside class="side side-left" id="guide">
+      <div class="brand-row">
+        <span class="spark"></span>
+        <div>
+          <div class="brand-title">Semester Mode</div>
+          <div class="brand-sub">Gemini Notebook · concept prototype</div>
+        </div>
+      </div>
+      <p class="side-intro">A whole-semester study companion for Indian college students. Click through the flow, or jump to any step.</p>
+      <ol class="steps" id="steps"></ol>
+      <div class="side-foot">Product Decode 2026 · PMTech Club, IIM Calcutta<br />Sample data · not affiliated with Google</div>
+    </aside>
+
+    <main class="phone-wrap">
+      <div class="phone" id="phone">
+        <div class="statusbar"><span id="clock">9:41</span><span class="sb-icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_5_bar</span></span></div>
+        <div class="screen" id="screen"></div>
+        <div class="toast" id="toast"></div>
+        <div class="navbar"><span></span></div>
+      </div>
+    </main>
+
+    <aside class="side side-right" id="why">
+      <div class="why-label">Why this helps a student learn</div>
+      <div id="whyBody"></div>
+    </aside>
+  </div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
