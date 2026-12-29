@@ -1327,5 +1327,18 @@
     wire();
   }
 
+  function fitStage() {
+    const stage = $(".stage");
+    if (!stage) return;
+    if (document.body.classList.contains("shot") || window.innerWidth <= 760) {
+      stage.style.transform = "";
+      return;
+    }
+    const s = Math.min(1, (window.innerHeight - 12) / 872, (window.innerWidth - 16) / 1184);
+    stage.style.transform = `scale(${s.toFixed(4)})`;
+  }
+  window.addEventListener("resize", fitStage);
+
   render();
+  fitStage();
 })();
