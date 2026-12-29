@@ -83,11 +83,7 @@ body {
   line-height: var(--lh-body);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
-  overflow: hidden;
-  height: 100vh;
-  width: 100vw;
-  display: grid;
-  place-items: center;
+  overflow-x: hidden;
 }
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
 textarea, input { font: inherit; color: inherit; }
@@ -156,20 +152,15 @@ textarea, input { font: inherit; color: inherit; }
    DESKTOP SHOWCASE STAGE (8pt grid: 32px gap, 24px padding)
    ============================================================================ */
 .stage {
-  position: fixed;
-  top: 50%;
-  left: 50%;
+  position: relative;
   z-index: 1;
-  width: 1184px;
-  height: 872px;
+  min-height: 100%;
   display: grid;
-  grid-template-columns: 332px 392px 332px;
+  grid-template-columns: minmax(272px, 336px) auto minmax(272px, 336px);
   gap: var(--sp-5);
   align-items: center;
   justify-content: center;
-  padding: 12px var(--sp-3);
-  transform-origin: center center;
-  transform: translate(-50%, -50%);
+  padding: var(--sp-3);
 }
 
 .glass-rail {
@@ -374,21 +365,21 @@ textarea, input { font: inherit; color: inherit; }
 .screen::-webkit-scrollbar { display: none; }
 
 /* Shot mode for pixel-perfect retina deck captures */
-body.shot { background: #FFFFFF; margin: 0; overflow: hidden; display: block; }
+body.shot { background: #FFFFFF; margin: 0; overflow: hidden; }
 body.shot .ambient-stage, body.shot .side, body.shot .phone-halo { display: none !important; }
-body.shot .stage { display: flex !important; align-items: flex-start; justify-content: flex-start; padding: 12px !important; width: auto !important; height: auto !important; transform: none !important; }
+body.shot .stage { display: flex !important; align-items: flex-start; justify-content: flex-start; padding: 12px !important; min-height: 0 !important; }
 body.shot .phone-wrap { display: block !important; }
 body.shot .phone { box-shadow: none !important; border-radius: 36px !important; border: 7px solid #141722; width: 392px !important; height: 848px !important; }
 
 @media (max-width: 760px) {
-  body { display: block; overflow: auto; height: auto; width: auto; }
   .ambient-stage, .side, .phone-halo { display: none; }
-  .stage { position: static; display: block; padding: 0; width: auto; height: auto; transform: none !important; }
+  .stage { display: block; padding: 0; }
   .phone { width: 100vw; height: 100dvh; border-radius: 0; box-shadow: none; }
   .statusbar, .navbar { display: none; }
 }
 @media (min-width: 761px) and (max-width: 1180px) {
-  .stage { gap: var(--sp-3); }
+  .stage { grid-template-columns: minmax(248px, 296px) auto; gap: var(--sp-3); }
+  .side-right { display: none; }
 }
 
 /* ============================================================================
@@ -886,11 +877,11 @@ body.shot .phone { box-shadow: none !important; border-radius: 36px !important; 
 .lang button { padding: 4px 10px; border-radius: var(--r-pill); font-size: 11.5px; font-weight: 600; color: rgba(255, 255, 255, 0.85); }
 .lang button.on { background: #FFFFFF; color: #2D186B; }
 
-.transcript { font-size: 12.5px; line-height: 17px; color: var(--ink); background: var(--surface-soft); border-radius: 12px; padding: 10px 12px; }
+.transcript { font-size: 13.5px; line-height: 20px; color: var(--ink); background: var(--surface-soft); border-radius: 12px; padding: 12px; }
 .scorebar { display: flex; gap: 6px; margin: var(--sp-1) 0; }
-.scorebar i { flex: 1; height: 7px; border-radius: var(--r-pill); background: var(--green); }
+.scorebar i { flex: 1; height: 8px; border-radius: var(--r-pill); background: var(--green); }
 .scorebar i.off { background: var(--red-soft); }
-.fixbox { margin-top: 8px; border-radius: 12px; background: var(--red-soft); border: 1px solid rgba(197, 34, 31, 0.22); padding: 10px 12px; font-size: 12px; line-height: 16px; color: #4A100E; }
+.fixbox { margin-top: 12px; border-radius: 12px; background: var(--red-soft); border: 1px solid rgba(197, 34, 31, 0.22); padding: 12px; font-size: 13px; line-height: 18px; color: #4A100E; }
 
 /* Understanding Map */
 .gap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: var(--sp-2); }
